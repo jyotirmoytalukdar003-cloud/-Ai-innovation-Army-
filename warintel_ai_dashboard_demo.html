@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101923">
+<title>WARINTEL AI | Strategic Research Console</title>
+<style>
+:root{--bg:#0d151e;--side:#101b26;--panel:#152330;--panel2:#192b39;--line:#293d4d;--txt:#e7edf2;--muted:#91a3b2;--teal:#69d4c5;--amber:#e6bd72;--blue:#83b7ef;--green:#79cba0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 Inter,system-ui,"Noto Sans Bengali",sans-serif}button,input,select,textarea{font:inherit}a{color:inherit;text-decoration:none}
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{background:var(--side);border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;gap:24px}
+.brand{display:flex;gap:11px;align-items:center;padding:0 8px}.mark{height:39px;width:39px;border:1px solid #3e7775;background:#173b40;color:var(--teal);display:grid;place-items:center;border-radius:11px;font-weight:900;font-size:18px}.brand strong{letter-spacing:.09em;font-size:15px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em}
+.navlabel{font-size:10px;letter-spacing:.16em;color:#718696;padding:0 10px 7px;text-transform:uppercase}.nav{display:grid;gap:5px}.nav a{padding:10px 12px;border-radius:9px;color:#aebdca;display:flex;gap:12px;align-items:center;font-size:13px}.nav a .ico{width:17px;text-align:center;color:#83a0b2}.nav a.active,.nav a:hover{background:#1b303d;color:#eaf7f6}.nav a.active{box-shadow:inset 2px 0 var(--teal)}.sidebottom{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:13px;background:#13222e}.sidebottom b{font-size:12px}.sidebottom p{margin:5px 0 0;color:var(--muted);font-size:11px}
+main{min-width:0}.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#101a24}.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--txt);font-weight:600}.topright{display:flex;align-items:center;gap:12px}.live{font-size:10px;color:var(--green);border:1px solid #315c4b;background:#173126;padding:5px 9px;border-radius:99px;letter-spacing:.08em}.avatar{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#25404b;color:var(--teal);font-weight:700}
+.content{max-width:1500px;margin:auto;padding:27px 30px 45px}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px}.eyebrow{color:var(--teal);font-size:10px;letter-spacing:.18em;font-weight:700}.heading h1{font-size:27px;margin:5px 0 4px;letter-spacing:-.03em}.heading p{margin:0;color:var(--muted);font-size:12px}.date{color:var(--muted);font-size:11px;border:1px solid var(--line);padding:8px 11px;border-radius:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.metric,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px}.metric{padding:16px}.metrichead{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.metric .value{font-size:27px;font-weight:700;margin:10px 0 3px}.metric .foot{font-size:10px;color:var(--muted)}.up{color:var(--green)}
+.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;margin-top:14px}.panel{padding:17px;min-width:0}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.panelhead h2{font-size:14px;margin:0}.panelhead span{font-size:10px;color:var(--muted)}.chart{height:190px;position:relative;border-bottom:1px solid #344858;background:repeating-linear-gradient(to bottom,transparent 0,transparent 46px,#263846 47px)}.chart svg{width:100%;height:100%;overflow:visible}.legend{display:flex;gap:17px;margin-top:12px;color:var(--muted);font-size:10px}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--teal)}.legend .b{background:var(--blue)}
+.barlist{display:grid;gap:14px}.barrow{display:grid;grid-template-columns:112px 1fr 32px;gap:10px;align-items:center;font-size:11px}.barrow span:first-child{color:#b8c6d0}.track{height:7px;background:#263846;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#397f83,var(--teal))}.barrow b{text-align:right;color:#cbd8e1;font-size:10px}
+.lower{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}.table{width:100%;border-collapse:collapse;font-size:11px}.table th{text-align:left;color:#8298a8;font-weight:500;padding:9px 7px;border-bottom:1px solid var(--line)}.table td{padding:11px 7px;border-bottom:1px solid #223442;color:#c2d0d9}.status{padding:3px 7px;border-radius:99px;font-size:9px;background:#173b32;color:#91dbb3}.status.review{background:#3b3220;color:#e7c77e}.feed{display:grid;gap:13px}.feeditem{display:flex;gap:10px}.feedicon{width:29px;height:29px;flex:0 0 29px;border-radius:8px;background:#1e3842;color:var(--teal);display:grid;place-items:center}.feeditem b{display:block;font-size:11px;font-weight:600}.feeditem p{margin:2px 0;color:var(--muted);font-size:10px}.feeditem time{font-size:9px;color:#718695}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.field{margin:10px 0}.field label{display:block;font-size:11px;color:#aabac6;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#0d1923;color:var(--txt);border:1px solid #334957;border-radius:8px;padding:10px;outline:none}.field textarea{min-height:86px;resize:vertical}.btn{background:#1b4a4b;border:1px solid #397b78;color:#eafffc;border-radius:8px;padding:9px 13px;cursor:pointer;font-weight:600;font-size:11px}.btn:hover{filter:brightness(1.15)}.btn.ghost{background:transparent;border-color:var(--line);color:#c1d0da}.result{white-space:pre-wrap;background:#0d1923;border:1px dashed #3b5965;border-radius:9px;min-height:180px;padding:13px;color:#c8d8e1;font-size:11px}
+.note{margin-top:14px;padding:11px 13px;border-left:3px solid var(--amber);background:#29251c;color:#d9cba9;border-radius:0 8px 8px 0;font-size:10px}
+.sources{display:flex;flex-wrap:wrap;gap:8px}.sources a{font-size:10px;color:#b9d9d6;border:1px solid #2c4a52;padding:7px 9px;border-radius:7px;background:#122731}
+footer{padding:18px 30px;border-top:1px solid var(--line);color:#778b9b;font-size:10px}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,1fr)}.layout,.lower{grid-template-columns:1fr}}
+@media(max-width:700px){.app{grid-template-columns:1fr}.sidebar{padding:12px 14px;gap:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0}.nav{display:flex;overflow:auto}.nav a{white-space:nowrap;padding:8px}.navlabel,.sidebottom{display:none}.topbar{height:54px;padding:0 16px}.content{padding:21px 15px}.heading{align-items:flex-start;flex-direction:column}.workspace{grid-template-columns:1fr}.grid4{gap:8px}.metric{padding:12px}.metric .value{font-size:22px}}
+</style></head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="mark">W</div><div><strong>WARINTEL <span style="color:var(--teal)">AI</span></strong><small>STRATEGIC RESEARCH</small></div></div>
+ <div><div class="navlabel">Workspace</div><nav class="nav">
+  <a class="active" href="#dashboard"><span class="ico">▦</span>Overview</a>
+  <a href="#research"><span class="ico">⌕</span>Research Assistant</a>
+  <a href="#library"><span class="ico">▤</span>Knowledge Library</a>
+  <a href="#technology"><span class="ico">◈</span>Technology Watch</a>
+  <a href="#patents"><span class="ico">▧</span>Innovation & Patents</a>
+ </nav></div>
+ <div><div class="navlabel">Focus areas</div><nav class="nav">
+  <a href="#safety"><span class="ico">✚</span>Safety & Resilience</a>
+  <a href="#sources"><span class="ico">◎</span>Research Sources</a>
+ </nav></div>
+ <div class="sidebottom"><b>● DEMO ENVIRONMENT</b><p>শিক্ষামূলক গবেষণা ড্যাশবোর্ড। লাইভ সামরিক বা গোয়েন্দা নেটওয়ার্কের সঙ্গে সংযুক্ত নয়।</p></div>
+</aside>
+<main>
+ <div class="topbar"><div class="crumb">WARINTEL AI <span style="color:#526b7c">/</span> <b>Research Overview</b></div><div class="topright"><span class="live">● SYSTEM ONLINE · DEMO</span><div class="avatar">R</div></div></div>
+ <div class="content" id="dashboard">
+  <div class="heading"><div><div class="eyebrow">INTELLIGENCE-INSPIRED RESEARCH CONSOLE</div><h1>Strategic Research Overview</h1><p>প্রকাশ্য তথ্য, প্রযুক্তি গবেষণা এবং নিরাপত্তা-সহনশীল উদ্ভাবনের জন্য একক ওয়ার্কস্পেস।</p></div><div class="date">PROTOTYPE · VERSION 0.2</div></div>
+  <div class="grid4">
+   <div class="metric"><div class="metrichead">RESEARCH TOPICS <span>◈</span></div><div class="value">08</div><div class="foot"><span class="up">+2</span> demo topics added</div></div>
+   <div class="metric"><div class="metrichead">SAVED SOURCES <span>▤</span></div><div class="value">24</div><div class="foot">Sample reference records</div></div>
+   <div class="metric"><div class="metrichead">PATENT CHECKS <span>⌕</span></div><div class="value">06</div><div class="foot">Illustrative review queue</div></div>
+   <div class="metric"><div class="metrichead">RISK REVIEWS <span>◇</span></div><div class="value">03</div><div class="foot">Safety & ethics checklist</div></div>
+  </div>
+  <div class="layout">
+   <section class="panel" id="technology"><div class="panelhead"><h2>Research Activity</h2><span>ILLUSTRATIVE · LAST 6 PERIODS</span></div>
+    <div class="chart"><svg viewBox="0 0 600 190" preserveAspectRatio="none" aria-label="Demo chart"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#69d4c5" stop-opacity=".28"/><stop offset="1" stop-color="#69d4c5" stop-opacity="0"/></linearGradient></defs><path d="M0 145 C45 130 65 145 110 115 S180 120 220 92 S285 110 330 72 S400 95 445 54 S520 72 600 28 L600 190 L0 190Z" fill="url(#area)"/><path d="M0 145 C45 130 65 145 110 115 S180 120 220 92 S285 110 330 72 S400 95 445 54 S520 72 600 28" fill="none" stroke="#69d4c5" stroke-width="3"/><path d="M0 165 C60 158 80 165 130 148 S210 155 260 130 S330 144 390 117 S480 130 540 105 S570 105 600 94" fill="none" stroke="#83b7ef" stroke-width="2" stroke-dasharray="5 5"/></svg></div>
+    <div class="legend"><span><i></i>Research activity</span><span><i class="b"></i>Source review</span></div>
+   </section>
+   <section class="panel"><div class="panelhead"><h2>Research Distribution</h2><span>DEMO DATA</span></div><div class="barlist">
+    <div class="barrow"><span>AI & Technology</span><div class="track"><div class="fill" style="width:82%"></div></div><b>82%</b></div>
+    <div class="barrow"><span>Cyber Safety</span><div class="track"><div class="fill" style="width:66%"></div></div><b>66%</b></div>
+    <div class="barrow"><span>Disaster Readiness</span><div class="track"><div class="fill" style="width:74%"></div></div><b>74%</b></div>
+    <div class="barrow"><span>Medical Support</span><div class="track"><div class="fill" style="width:51%"></div></div><b>51%</b></div>
+    <div class="barrow"><span>History & Policy</span><div class="track"><div class="fill" style="width:58%"></div></div><b>58%</b></div>
+   </div><div class="note">এখানে দেখানো শতাংশগুলো শুধু UI প্রদর্শনের জন্য বানানো নমুনা ডেটা; বাস্তব পরিসংখ্যান নয়।</div></section>
+  </div>
+  <div class="lower">
+   <section class="panel" id="library"><div class="panelhead"><h2>Research Register</h2><span>RECENT DEMO ENTRIES</span></div><table class="table"><thead><tr><th>RESEARCH FILE</th><th>AREA</th><th>STATUS</th></tr></thead><tbody>
+    <tr><td>AI for Disaster Readiness</td><td>Resilience</td><td><span class="status">Reviewed</span></td></tr>
+    <tr><td>Responsible AI in Public Safety</td><td>AI Policy</td><td><span class="status review">In review</span></td></tr>
+    <tr><td>Open Patent Landscape</td><td>Innovation</td><td><span class="status">Reviewed</span></td></tr>
+    <tr><td>Humanitarian Medical Logistics</td><td>Medical</td><td><span class="status review">In review</span></td></tr>
+   </tbody></table></section>
+   <section class="panel"><div class="panelhead"><h2>Research Activity Feed</h2><span>LOCAL DEMO</span></div><div class="feed">
+    <div class="feeditem"><div class="feedicon">⌕</div><div><b>New research brief created</b><p>AI and disaster preparedness</p><time>DEMO EVENT · RECENT</time></div></div>
+    <div class="feeditem"><div class="feedicon">▤</div><div><b>Reference added to library</b><p>Responsible AI framework</p><time>DEMO EVENT · RECENT</time></div></div>
+    <div class="feeditem"><div class="feedicon">◇</div><div><b>Safety review checklist updated</b><p>Human oversight and privacy</p><time>DEMO EVENT · RECENT</time></div></div>
+   </div></section>
+  </div>
+  <section class="panel" id="research" style="margin-top:14px"><div class="panelhead"><h2>AI Research Brief Generator</h2><span>INTERACTIVE FRONT-END DEMO</span></div><div class="workspace">
+   <div><div class="field"><label>গবেষণার বিষয়</label><input id="topic" placeholder="যেমন: AI for humanitarian logistics"></div><div class="field"><label>গবেষণার ক্ষেত্র</label><select id="area"><option>প্রতিরক্ষা ইতিহাস ও নীতি</option><option>AI ও প্রযুক্তি</option><option>সাইবার নিরাপত্তা সচেতনতা</option><option>দুর্যোগ প্রস্তুতি</option><option>চিকিৎসা ও মানবিক সহায়তা</option><option>প্রকাশ্য পেটেন্ট গবেষণা</option></select></div><div class="field"><label>গবেষণার প্রশ্ন</label><textarea id="question" placeholder="কোন প্রশ্নের উত্তর খুঁজতে চাও?"></textarea></div><button class="btn" onclick="generate()">GENERATE RESEARCH BRIEF →</button></div>
+   <div><div class="result" id="output">তোমার গবেষণার খসড়া এখানে দেখা যাবে। বিষয় লিখে Generate চাপো।</div><button class="btn ghost" style="margin-top:9px" onclick="copyResult()">COPY BRIEF</button></div>
+  </div><div class="note">এই সংস্করণে বাস্তব AI মডেল বা বাহ্যিক ডেটাবেস সংযুক্ত নেই। এটি ব্রাউজারে চলা ডেমো জেনারেটর। কোনো অপারেশনাল সামরিক পরিকল্পনা, লক্ষ্য শনাক্তকরণ বা অস্ত্র-সংক্রান্ত সহায়তা দেয় না।</div></section>
+  <section class="panel" id="patents" style="margin-top:14px"><div class="panelhead"><h2>Open Research Sources</h2><span>EXTERNAL PUBLIC RESOURCES</span></div><div class="sources" id="sources">
+   <a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar ↗</a><a href="https://patents.google.com/" target="_blank" rel="noopener">Google Patents ↗</a><a href="https://www.darpa.mil/" target="_blank" rel="noopener">DARPA ↗</a><a href="https://huggingface.co/" target="_blank" rel="noopener">Hugging Face ↗</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI Risk Framework ↗</a>
+  </div></section>
+ </div>
+ <footer id="safety">WARINTEL AI · Strategic Research Prototype v0.2 · শিক্ষামূলক স্বাধীন ডেমো; কোনো সরকারি বা সামরিক সংস্থার পণ্য/অনুমোদিত সিস্টেম নয়। নমুনা ডেটা বাস্তব তথ্য নয়।</footer>
+</main></div>
+<script>
+function generate(){const t=document.getElementById('topic').value.trim(),a=document.getElementById('area').value,q=document.getElementById('question').value.trim();const o=document.getElementById('output');if(!t){o.textContent='প্রথমে গবেষণার বিষয় লিখুন।';return;}o.textContent=`WARINTEL AI | RESEARCH BRIEF — DEMO\\n\\nবিষয়: ${t}\\nক্ষেত্র: ${a}\\nগবেষণার প্রশ্ন: ${q||'এই বিষয়ে বর্তমান জ্ঞান, সীমাবদ্ধতা ও নিরাপদ প্রয়োগ কী?'}\\n\\nগবেষণার ধাপ\\n১. বিষয়টির পরিসর ও মূল পরিভাষা নির্ধারণ।\\n২. Google Scholar-এ প্রাসঙ্গিক গবেষণাপত্র খোঁজা।\\n৩. Google Patents-এ কাছাকাছি প্রকাশিত আবিষ্কার যাচাই।\\n৪. প্রকাশ্য ও অনুমোদিত ডেটা দিয়ে ছোট শিক্ষামূলক প্রোটোটাইপ পরিকল্পনা।\\n৫. নির্ভুলতা, গোপনীয়তা, পক্ষপাত ও মানবিক প্রভাব মূল্যায়ন।\\n৬. প্রতিটি দাবির পাশে মূল সূত্র সংরক্ষণ।\\n\\nযাচাইয়ের প্রশ্ন\\n• কোন তথ্যের নির্ভরযোগ্য প্রমাণ আছে?\\n• আগে কী ধরনের গবেষণা হয়েছে?\\n• প্রোটোটাইপটি মানুষের নিরাপত্তা ও গোপনীয়তা রক্ষা করে কি?\\n\\nনোট: এটি নিয়মভিত্তিক ডেমো আউটপুট; AI-যাচাইকৃত গবেষণা বা বাস্তব গোয়েন্দা তথ্য নয়।`;}
+function copyResult(){const s=document.getElementById('output').textContent;if(navigator.clipboard){navigator.clipboard.writeText(s).then(()=>alert('কপি হয়েছে।')).catch(()=>alert('টেক্সট সিলেক্ট করে কপি করুন।'));}else alert('টেক্সট সিলেক্ট করে কপি করুন।');}
+</script>
+</body></html>
